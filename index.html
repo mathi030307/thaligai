@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THALIGAI | Authentic Tamil Home Cooking</title>
+  <meta name="description" content="THALIGAI — Traditional homemade food, prepared with the warmth of a grandmother's kitchen.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Tamil:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENTRANCE VIDEO OVERLAY -->
+  <div id="entrance-overlay" class="entrance-overlay">
+    <div class="entrance-video-container">
+      <video id="entrance-video" autoplay muted playsinline preload="auto">
+        <source src="assets/download.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    
+    <div class="entrance-controls">
+      <button id="entrance-skip-btn" class="entrance-btn entrance-btn-primary">
+        <span>Enter Restaurant</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Supabase Setup Error Banner (Visible only if SUPABASE env is missing) -->
+  <div id="setup-error-banner" class="setup-error-banner" style="display: none;">
+    ⚠️ Supabase Database Pending: Please set <strong>SUPABASE_URL</strong> and <strong>SUPABASE_SERVICE_ROLE_KEY</strong> in your <code>.env</code> file.
+  </div>
+
+  <main>
+    <!-- SECTION 1: HERO SECTION (FULL SCREEN CINEMATIC VIDEO & TAMIL TYPOGRAPHY - NO HEADER) -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-wrapper" id="hero-media-container">
+        <video class="hero-bg-video" autoplay loop muted playsinline id="hero-video-element">
+          <source src="assets/video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay-gradient"></div>
+      </div>
+
+      <div class="hero-content-editorial">
+        <div class="hero-typography-card">
+          <span class="hero-editorial-kicker">HERITAGE TAMIL KITCHEN</span>
+          <h1 class="hero-tamil-headline">
+            சுவை என்பது ஒரு நினைவு.
+          </h1>
+          <p class="hero-tamil-subline">
+            ஒவ்வொரு உணவிலும் ஒரு கதை.
+          </p>
+        </div>
+      </div>
+
+      <a href="#main-header" class="hero-scroll-indicator" aria-label="Scroll to main menu and story">
+        <span class="scroll-text">SCROLL</span>
+        <span class="scroll-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- SECTION 2: OUR STORY SECTION (HEADER STICKS HERE) -->
+    <header id="main-header" class="site-header">
+      <div class="header-container">
+        <div class="brand-logo-container">
+          <a href="#hero" class="brand-logo-link" id="brand-logo-text" aria-label="THALIGAI Home">
+            <img src="assets/logo.png" alt="THALIGAI Logo" class="site-logo-img">
+          </a>
+        </div>
+
+        <nav aria-label="Main Navigation" class="main-nav">
+          <ul class="nav-links">
+            <li><a href="#hero" class="nav-link">Home</a></li>
+            <li><a href="#our-story" class="nav-link active">Our Story</a></li>
+            <li><a href="#todays-special" class="nav-link">Today's Special</a></li>
+            <li><a href="#full-menu" class="nav-link">Menu</a></li>
+            <li><a href="#why-thaligai" class="nav-link">Why Us</a></li>
+            <li><a href="#kitchen" class="nav-link">Kitchen</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions-group">
+          <button class="header-action-btn track-btn" id="open-track-btn">
+            <span>Track Order</span>
+          </button>
+          <button class="header-action-btn cart-btn" id="open-cart-btn" aria-label="View Cart">
+            <span class="cart-label">Cart</span>
+            <span class="cart-badge" id="cart-count">0</span>
+          </button>
+          <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section id="our-story" class="section story-section">
+      <div class="story-container">
+        <div class="story-content">
+          <span class="story-tag">Our Concept Story</span>
+          
+          <h2 class="story-heading">
+            Some recipes are passed down. Some become memories.
+          </h2>
+
+          <div class="story-body">
+            <p>
+              THALIGAI began with the food we grew up eating — simple, comforting meals made slowly at home.
+            </p>
+
+            <p class="story-highlight-quote">
+              The concept behind THALIGAI is rooted in the warmth of a grandmother's kitchen, where every spice had its place, every dish had its own way of cooking, and meals were always made with patience and care.
+            </p>
+
+            <p>
+              Today, those familiar flavours come to the table through recipes inspired by traditional Tamil home cooking.
+            </p>
+
+            <p>
+              No complicated recipes. No shortcuts. Just honest home cooking rooted in tradition.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-media-box">
+          <img src="assets/our_story.jpg" alt="Traditional grandmother and grandchild grinding batter on stone" class="story-image">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TODAY'S SPECIAL SECTION (MOVING CAROUSEL SLIDER) -->
+    <section id="todays-special" class="section specials-section">
+      <div class="specials-container">
+        <div class="specials-header">
+          <div class="specials-title-group">
+            <span class="specials-label">FRESH FROM THE KITCHEN</span>
+            <h2 class="specials-heading">A little something from today's kitchen.</h2>
+            <p class="specials-supporting">
+              Traditional favourites, prepared with care and served the way they are meant to be enjoyed.
+            </p>
+          </div>
+          <div class="specials-carousel-nav">
+            <button class="carousel-nav-btn prev-btn" id="specials-prev-btn" aria-label="Previous Special">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <button class="carousel-nav-btn next-btn" id="specials-next-btn" aria-label="Next Special">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Carousel Slider Track Container -->
+        <div class="specials-carousel-wrapper">
+          <div class="specials-carousel-track" id="specials-grid-container">
+            <!-- Rendered dynamically by app.js from Supabase database -->
+          </div>
+        </div>
+
+        <div class="specials-footer">
+          <p class="specials-footer-note">
+            &ldquo;Today&rsquo;s dishes may vary depending on what&rsquo;s fresh in our kitchen.&rdquo;
+          </p>
+          <a href="#full-menu" class="btn-view-menu">View Full Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: OUR MENU SECTION (DYNAMIC FROM SUPABASE) -->
+    <section id="full-menu" class="section menu-section">
+      <div class="menu-container">
+        <div class="menu-header">
+          <span class="menu-tag">HERITAGE CULINARY SELECTION</span>
+          <h2 class="menu-title">Our Full Menu</h2>
+          <p class="menu-subtitle">
+            Authentic recipes crafted slowly with traditional Tamil spices and age-old family methods.
+          </p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="menu-search-container">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="menu-search-input" class="menu-search-input" placeholder="Search dishes (e.g. Biryani, Kuzhambu, Puttu, Paneer...)" aria-label="Search dishes">
+            <button id="clear-search-btn" class="clear-search-btn" style="display: none;" aria-label="Clear search">✕</button>
+          </div>
+        </div>
+
+        <!-- Menu Categories Navigation -->
+        <div class="menu-tabs" id="menu-tabs-container">
+          <button class="menu-tab-btn active" data-category="ALL">All Items</button>
+          <button class="menu-tab-btn" data-category="Veg">Vegetarian</button>
+          <button class="menu-tab-btn" data-category="Non-Veg">Non-Vegetarian</button>
+          <button class="menu-tab-btn" data-category="Kuzhambu">Kuzhambu & Curries</button>
+        </div>
+
+        <!-- Dynamic Menu Items Grid Container -->
+        <div class="menu-grid" id="menu-grid-container">
+          <!-- Rendered dynamically by app.js from Supabase database -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: WHY THALIGAI SECTION (MATCHING SCREENSHOT 1) -->
+    <section id="why-thaligai" class="section why-section">
+      <div class="why-container">
+        <div class="why-header">
+          <span class="why-tag">HERITAGE VALUES</span>
+          <h2 class="why-title" style="text-transform: uppercase;">WHY THALIGAI?</h2>
+          <p class="why-subtitle">
+            Rooted in the timeless principles of traditional Tamil home cooking.
+          </p>
+        </div>
+
+        <div class="why-pillars-grid">
+          <article class="why-pillar-card">
+            <span class="why-pillar-number">01</span>
+            <h3 class="why-pillar-title" style="text-transform: uppercase;">HAND-GROUND SPICES</h3>
+            <p class="why-pillar-desc">
+              Every masala and spice mix is ground by hand using traditional stone mortars, preserving authentic aroma and rich depth of flavor.
+            </p>
+          </article>
+
+          <article class="why-pillar-card">
+            <span class="why-pillar-number">02</span>
+            <h3 class="why-pillar-title" style="text-transform: uppercase;">NO COMMERCIAL SHORTCUTS</h3>
+            <p class="why-pillar-desc">
+              We cook the way meals were meant to be made &mdash; slowly, patiently, and without artificial additives or commercial shortcuts.
+            </p>
+          </article>
+
+          <article class="why-pillar-card">
+            <span class="why-pillar-number">03</span>
+            <h3 class="why-pillar-title" style="text-transform: uppercase;">GENERATIONAL RECIPES</h3>
+            <p class="why-pillar-desc">
+              Dishes inspired by age-old family cooking wisdom, passed down through generations of home cooks.
+            </p>
+          </article>
+
+          <article class="why-pillar-card">
+            <span class="why-pillar-number">04</span>
+            <h3 class="why-pillar-title" style="text-transform: uppercase;">PURITY &amp; HONEST COOKING</h3>
+            <p class="why-pillar-desc">
+              Fresh ingredients sourced daily, cooked in traditional vessels with unrefined oils and genuine care.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: KITCHEN SECTION (MATCHING SCREENSHOT 2) -->
+    <section id="kitchen" class="section kitchen-section">
+      <div class="kitchen-container">
+        <div class="kitchen-content">
+          <span class="kitchen-tag">BEHIND THE SCENES</span>
+          <h2 class="kitchen-title" style="text-transform: uppercase;">THE TRADITIONAL KITCHEN</h2>
+          <p class="kitchen-desc">
+            Witness the authentic wood-stove cooking, heavy brass vessels, and hand-ground masalas that give THALIGAI its signature heritage taste.
+          </p>
+
+          <ul class="kitchen-features-list">
+            <li class="kitchen-feature-item">
+              <span class="kitchen-feature-icon">&#10003;</span>
+              <span><strong>Firewood Cooking (Viraagu Aduppu):</strong> Slow open-flame cooking over wood fires for natural aroma and deep flavor.</span>
+            </li>
+            <li class="kitchen-feature-item">
+              <span class="kitchen-feature-icon">&#10003;</span>
+              <span><strong>Heavy Brass Urulis &amp; Clay Pots:</strong> Traditional cookware that retains heat and preserves natural food minerals.</span>
+            </li>
+            <li class="kitchen-feature-item">
+              <span class="kitchen-feature-icon">&#10003;</span>
+              <span><strong>Daily Stone-Ground Masalas:</strong> Spices crushed fresh every morning using stone mortars.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="kitchen-video-box">
+          <video class="kitchen-video" autoplay loop muted playsinline controls>
+            <source src="assets/video1.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: TESTIMONIALS SECTION (HORIZONTAL CAROUSEL WITH POPUP MODAL) -->
+    <section id="reviews" class="section testimonials-section">
+      <div class="testimonials-container">
+        <div class="testimonials-header">
+          <div class="testimonials-title-group">
+            <span class="testimonials-tag">WORD OF MOUTH</span>
+            <h2 class="testimonials-title" style="text-transform: uppercase;">CUSTOMER EXPERIENCES</h2>
+            <p class="testimonials-subtitle">
+              Honest words from guests who have shared a meal at our traditional table.
+            </p>
+          </div>
+          <button class="write-review-btn" id="open-review-form-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            <span>Write a Review</span>
+          </button>
+        </div>
+
+        <div class="testimonials-track-wrapper" id="reviews-track-wrapper">
+          <div class="testimonials-track" id="reviews-track">
+            <!-- Rendered dynamically by app.js with continuous seamless horizontal marquee -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: LOCATION, HOURS & CONTACT SECTION -->
+    <section id="contact" class="section contact-section">
+      <div class="contact-container">
+        <div class="contact-header">
+          <span class="contact-tag">VISIT US &amp; ORDER</span>
+          <h2 class="contact-title">Location &amp; Ordering</h2>
+          <p class="contact-subtitle">
+            Come experience honest home cooking or place a direct order to your doorstep.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3 class="contact-card-title">Dining Location</h3>
+            <div class="contact-detail-group">
+              <div class="contact-detail-item">
+                <span class="contact-detail-label">Address</span>
+                <span class="contact-detail-value">THALIGAI Heritage Restaurant, Old Mahabalipuram Road, Chennai</span>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-detail-label">Operating Hours</span>
+                <span class="contact-detail-value">Tuesday &ndash; Sunday: 11:30 AM &ndash; 10:30 PM (Closed Mondays)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-order-card">
+            <h3 class="contact-card-title">Direct Web Ordering</h3>
+            <div class="contact-detail-group">
+              <p class="contact-detail-value">
+                Place your order directly through our database ordering system. All orders are prepared fresh and packaged in traditional banana leaf wraps.
+              </p>
+            </div>
+            <button class="add-to-cart-btn" id="start-order-btn" style="padding: 14px;">
+              Start Order &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 9: FOOTER -->
+  <footer class="site-footer">
+    <a href="#main-header" class="footer-scroll-up-btn" aria-label="Back to top header">
+      <span class="scroll-up-arrow">↑</span>
+      <span>Back to Top Header</span>
+    </a>
+    <div class="footer-brand-logo">
+      <img src="assets/logo.png" alt="THALIGAI Authentic South Indian" class="footer-logo-img">
+    </div>
+    <p class="footer-tagline">&ldquo;The taste of generations.&rdquo;</p>
+    <p class="footer-copy">&copy; 2026 THALIGAI. Honest Heritage Home Cooking. All rights reserved.</p>
+  </footer>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="floating-scroll-up-btn" class="floating-scroll-up-btn" aria-label="Scroll to Header">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+  </button>
+
+  <!-- SLIDE-OUT CART DRAWER -->
+  <div class="cart-drawer-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">Your Order Basket</h3>
+      <button class="close-cart-btn" id="close-cart-btn" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="cart-drawer-body" id="cart-items-container">
+      <!-- Rendered dynamically by app.js -->
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-subtotal-row">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal-amount">₹0.00</span>
+      </div>
+      <button class="checkout-btn" id="proceed-checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- CUSTOMER CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-box">
+      <h3 class="modal-title">Checkout Order</h3>
+      <form id="checkout-form">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" id="cust-name" class="form-input" required placeholder="e.g. Priya Sundaram">
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" id="cust-phone" class="form-input" required placeholder="e.g. 9876543210">
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label class="form-label">Delivery Address *</label>
+          <textarea id="cust-address" class="form-textarea" rows="3" required placeholder="Door No, Street, Area, Landmark"></textarea>
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label class="form-label">Order Note (Optional)</label>
+          <input type="text" id="cust-note" class="form-input" placeholder="e.g. Less spicy, extra curry leaves">
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label class="form-label">Payment Method</label>
+          <select id="cust-payment" class="form-select">
+            <option value="Cash on Delivery">Cash on Delivery / Pickup</option>
+            <option value="UPI">UPI Payment (Pay on Delivery)</option>
+          </select>
+        </div>
+        
+        <div class="order-receipt-box" style="margin-top: 16px;">
+          <div style="display: flex; justify-content: space-between; font-weight: bold; color: var(--text-cocoa);">
+            <span>Order Total:</span>
+            <span id="modal-order-total">₹0.00</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 18px;">
+          <button type="button" class="btn-view-menu" id="cancel-checkout-btn" style="flex: 1; padding: 10px; background: transparent; color: var(--text-cocoa);">Cancel</button>
+          <button type="submit" class="checkout-btn" style="flex: 2; padding: 10px;">Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="order-success-modal">
+    <div class="modal-box" style="text-align: center; align-items: center;">
+      <div style="font-size: 3rem; color: #2E6B34; line-height: 1;">✓</div>
+      <h3 class="modal-title" style="border: none; padding: 0;">Order Placed Successfully</h3>
+      <p style="font-size: 0.95rem; color: var(--text-dark-brown);">
+        Thank you for ordering with THALIGAI! Your order has been recorded into our database.
+      </p>
+
+      <div class="order-receipt-box" style="width: 100%; text-align: center; background: var(--bg-paper-tone);">
+        <span style="font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent-terracotta); font-weight: bold;">Your Order ID</span>
+        <h2 id="generated-order-number" style="font-size: 2rem; color: var(--text-cocoa); font-family: var(--font-heading); margin: 6px 0;">THL-000000</h2>
+        <span style="font-size: 0.85rem; color: var(--text-muted);">Status: <strong style="color: var(--accent-terracotta);">Pending Confirmation</strong></span>
+      </div>
+
+      <button type="button" class="checkout-btn" id="close-success-modal-btn" style="width: 100%; margin-top: 10px;">Return to Website</button>
+    </div>
+  </div>
+
+  <!-- TRACK ORDER MODAL -->
+  <div class="modal-overlay" id="track-order-modal">
+    <div class="modal-box">
+      <h3 class="modal-title">Track Your Order</h3>
+      <form id="track-order-form">
+        <div class="form-group">
+          <label class="form-label">Enter Order ID *</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="track-input-id" class="form-input" required placeholder="e.g. THL-482910" style="flex: 1; text-transform: uppercase;">
+            <button type="submit" class="checkout-btn" style="padding: 10px 18px;">Track</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Track Result Display Box -->
+      <div id="track-result-container" style="display: none; margin-top: 14px;">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <button type="button" class="btn-view-menu" id="close-track-modal-btn" style="width: 100%; margin-top: 14px; padding: 10px; background: transparent; color: var(--text-cocoa);">Close</button>
+    </div>
+  </div>
+
+  <!-- FULL REVIEW POPUP MODAL -->
+  <div class="modal-overlay" id="review-modal">
+    <div class="modal-box review-modal-box">
+      <button class="modal-close-btn" id="close-review-modal-btn" aria-label="Close Review">&times;</button>
+      
+      <div class="review-modal-header">
+        <div class="review-modal-avatar-box">
+          <img id="review-modal-avatar" src="assets/reviewer1.jpg" alt="Reviewer Photo" class="review-modal-avatar">
+          <span class="review-modal-verified-badge" title="Verified Customer">✓ Verified</span>
+        </div>
+        <div class="review-modal-user-details">
+          <h3 id="review-modal-name" class="review-modal-name">Dr. Ananya Subramanian</h3>
+          <span id="review-modal-location" class="review-modal-location">Chennai, TN &bull; Regular Guest</span>
+          <div id="review-modal-stars" class="review-modal-stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="review-modal-body">
+        <span class="review-modal-quote-mark">&ldquo;</span>
+        <p id="review-modal-text" class="review-modal-text">
+          Full customer testimonial text goes here...
+        </p>
+      </div>
+
+      <!-- Recommended Dish Banner inside Modal -->
+      <div class="review-modal-dish-card" id="review-modal-dish-box">
+        <img id="review-modal-dish-img" src="assets/nandu.png" alt="Dish Photo" class="review-modal-dish-img">
+        <div class="review-modal-dish-info">
+          <span class="review-modal-dish-tag">FAVORITE ORDERED DISH</span>
+          <h4 id="review-modal-dish-name" class="review-modal-dish-name">Chettinad Nandu Masala</h4>
+        </div>
+      </div>
+
+      <div class="review-modal-footer">
+        <button class="review-like-btn" id="review-modal-like-btn">
+          ❤️ <span id="review-modal-likes-count">48</span> Helpful
+        </button>
+
+        <div class="review-modal-nav">
+          <button class="btn-view-menu" id="review-modal-prev-btn" style="padding: 8px 16px; font-size: 0.75rem;">&lsaquo; Prev</button>
+          <button class="btn-view-menu" id="review-modal-next-btn" style="padding: 8px 16px; font-size: 0.75rem;">Next &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST A REVIEW MODAL -->
+  <div class="modal-overlay" id="post-review-modal">
+    <div class="modal-box" style="max-width: 520px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--wine-red-primary); padding-bottom: 10px;">
+        <h3 class="modal-title" style="border: none; padding: 0; margin: 0;">Share Your Experience</h3>
+        <button type="button" id="close-post-review-btn" style="background: transparent; border: none; font-size: 1.2rem; cursor: pointer; color: var(--wine-red-deep);">✕</button>
+      </div>
+
+      <form id="post-review-form" style="margin-top: 16px; display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="review-author-name">Your Name *</label>
+          <input type="text" id="review-author-name" class="form-input" placeholder="e.g. Ananya Sundaram" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="review-author-location">Location / City</label>
+          <input type="text" id="review-author-location" class="form-input" placeholder="e.g. Chennai, TN">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="review-author-photo">Profile Photo (Optional)</label>
+          <input type="file" id="review-author-photo" class="form-input" accept="image/*">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rating *</label>
+          <div class="star-rating-picker" id="star-rating-picker" style="display: flex; gap: 8px; font-size: 1.5rem; cursor: pointer; color: #E5A93C;">
+            <span class="star-btn active" data-rating="1">★</span>
+            <span class="star-btn active" data-rating="2">★</span>
+            <span class="star-btn active" data-rating="3">★</span>
+            <span class="star-btn active" data-rating="4">★</span>
+            <span class="star-btn active" data-rating="5">★</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="review-dish-name">Favorite Dish (Optional)</label>
+          <input type="text" id="review-dish-name" class="form-input" placeholder="e.g. Banana Leaf Meals, Nandu Varuval">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="review-text-content">Your Review *</label>
+          <textarea id="review-text-content" class="form-textarea" rows="4" placeholder="Tell us about the taste, aroma, ambiance, or experience..." required></textarea>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 10px;">
+          <button type="button" class="btn-view-menu" id="cancel-post-review-btn" style="flex: 1; padding: 10px; background: transparent; color: var(--text-dark-brown);">Cancel</button>
+          <button type="submit" class="checkout-btn" style="flex: 2; padding: 10px;">Submit Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="app.js"></script>
+</body>
+</html>
